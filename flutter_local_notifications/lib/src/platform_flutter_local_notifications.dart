@@ -1139,25 +1139,28 @@ class OhosFlutterLocalNotificationsPlugin
     extends MethodChannelFlutterLocalNotificationsPlugin {
   DidReceiveNotificationResponseCallback? _ondidReceiveNotificationResponse;
 
-  Future<bool> initialize(OhosInitializationSettings initializationSettings,
-      {DidReceiveNotificationResponseCallback?
-          onDidReceiveNotificationResponse}) async {
+  @override
+  Future<bool> initialize({
+    required OhosInitializationSettings settings,
+    DidReceiveNotificationResponseCallback? onDidReceiveNotificationResponse,
+  }) async {
     _ondidReceiveNotificationResponse = onDidReceiveNotificationResponse;
     _channel.setMethodCallHandler(_handleMethod);
 
-    final Map<String, Object> arguments = initializationSettings.toMap();
+    final Map<String, Object> arguments = settings.toMap();
     return await _channel.invokeMethod('initialize', arguments);
   }
 
   Future<bool?> requestNotificationsPermission() async =>
       _channel.invokeMethod<bool>('requestNotificationsPermission');
 
-  Future<void> zonedSchedule(
-    int id,
+  @override
+  Future<void> zonedSchedule({
+    required int id,
     String? title,
     String? body,
-    TZDateTime scheduledDate,
-    OhosNotificationDetails? notificationDetails, {
+    required TZDateTime scheduledDate,
+    OhosNotificationDetails? notificationDetails,
     String? payload,
     DateTimeComponents? matchDateTimeComponents,
   }) async {
@@ -1192,7 +1195,7 @@ class OhosFlutterLocalNotificationsPlugin
   Future<void> show({
     required int id,
     String? title,
-    String? body, {
+    String? body,
     OhosNotificationDetails? notificationDetails,
     String? payload,
   }) {
@@ -1212,8 +1215,8 @@ class OhosFlutterLocalNotificationsPlugin
   @override
   Future<void> periodicallyShow({
     required int id,
-    required String? title,
-    required String? body,
+    String? title,
+    String? body,
     required RepeatInterval repeatInterval,
     OhosNotificationDetails? notificationDetails,
     String? payload,
