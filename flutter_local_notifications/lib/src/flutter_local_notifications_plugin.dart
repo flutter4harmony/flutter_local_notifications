@@ -737,4 +737,31 @@ class FlutterLocalNotificationsPlugin {
     }
     return null;
   }
+
+  /// Requests notification permission.
+  ///
+  /// On Android, this requests POST_NOTIFICATIONS permission (Android 13+).
+  ///
+  /// On iOS, this requests permission to show notifications.
+  ///
+  /// On macOS, this requests permission to show notifications.
+  ///
+  /// On Ohos, this requests permission to show notifications.
+  Future<bool?> requestNotificationsPermission() async {
+    if (kIsWeb) {
+      return null;
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return await resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.requestNotificationsPermission();
+    } else if (Platform.operatingSystem == 'ohos') {
+      return await resolvePlatformSpecificImplementation<
+            OhosFlutterLocalNotificationsPlugin
+          >()
+          ?.requestNotificationsPermission();
+    }
+    return null;
+  }
 }
