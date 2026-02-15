@@ -709,4 +709,17 @@ class FlutterLocalNotificationsPlugin {
   /// For more details, see: https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/modernize-wpf-tutorial-5
   Future<List<ActiveNotification>> getActiveNotifications() =>
       FlutterLocalNotificationsPlatform.instance.getActiveNotifications();
+
+  /// Checks if notifications are enabled.
+  ///
+  /// On Android, this checks if notifications are enabled and if the app can
+  /// show notifications.
+  ///
+  /// On iOS, this checks if the app has permission to show notifications.
+  ///
+  /// On macOS, this checks if the app has permission to show notifications.
+  ///
+  /// On Linux, this will throw an [UnimplementedError].
+  Future<bool?> areNotificationsEnabled() =>
+      FlutterLocalNotificationsPlatform.instance.areNotificationsEnabled();
 }
