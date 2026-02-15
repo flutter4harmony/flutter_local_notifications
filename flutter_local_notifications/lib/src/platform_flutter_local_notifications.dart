@@ -1189,8 +1189,8 @@ class OhosFlutterLocalNotificationsPlugin
   }
 
   @override
-  Future<void> show(
-    int id,
+  Future<void> show({
+    required int id,
     String? title,
     String? body, {
     OhosNotificationDetails? notificationDetails,
@@ -1210,9 +1210,14 @@ class OhosFlutterLocalNotificationsPlugin
   }
 
   @override
-  Future<void> periodicallyShow(
-      int id, String? title, String? body, RepeatInterval repeatInterval,
-      {OhosNotificationDetails? notificationDetails, String? payload}) async {
+  Future<void> periodicallyShow({
+    required int id,
+    required String? title,
+    required String? body,
+    required RepeatInterval repeatInterval,
+    OhosNotificationDetails? notificationDetails,
+    String? payload,
+  }) async {
     validateId(id);
     await _channel.invokeMethod('periodicallyShow', <String, Object?>{
       'id': id,
@@ -1232,7 +1237,7 @@ class OhosFlutterLocalNotificationsPlugin
       };
 
   @override
-  Future<void> cancel(int id, {String? tag}) async {
+  Future<void> cancel({required int id, String? tag}) async {
     validateId(id);
 
     return _channel.invokeMethod('cancel', <String, Object?>{

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications_linux/flutter_local_notifications_linux.dart';
@@ -44,7 +45,7 @@ class FlutterLocalNotificationsPlugin {
     } else if (defaultTargetPlatform == TargetPlatform.windows) {
       FlutterLocalNotificationsPlatform.instance =
           FlutterLocalNotificationsWindows();
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       FlutterLocalNotificationsPlatform.instance =
           OhosFlutterLocalNotificationsPlugin();
     }
@@ -99,7 +100,7 @@ class FlutterLocalNotificationsPlugin {
         FlutterLocalNotificationsPlatform.instance
             is FlutterLocalNotificationsWindows) {
       return FlutterLocalNotificationsPlatform.instance as T?;
-    } else if (defaultTargetPlatform == TargetPlatform.ohos &&
+    } else if (Platform.operatingSystem == 'ohos' &&
         T == OhosFlutterLocalNotificationsPlugin &&
         FlutterLocalNotificationsPlatform.instance
             is OhosFlutterLocalNotificationsPlugin) {
@@ -224,7 +225,7 @@ class FlutterLocalNotificationsPlugin {
             settings: settings.windows!,
             onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
           );
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       if (settings.ohos == null) {
         throw ArgumentError(
           'OpenHarmony settings must be set when targeting OpenHarmony platform.',
@@ -279,7 +280,7 @@ class FlutterLocalNotificationsPlugin {
             FlutterLocalNotificationsWindows
           >()
           ?.getNotificationAppLaunchDetails();
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       return await resolvePlatformSpecificImplementation<
             OhosFlutterLocalNotificationsPlugin
           >()
@@ -358,7 +359,7 @@ class FlutterLocalNotificationsPlugin {
             notificationDetails: notificationDetails?.windows,
             payload: payload,
           );
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       await resolvePlatformSpecificImplementation<
             OhosFlutterLocalNotificationsPlugin
           >()
@@ -396,7 +397,7 @@ class FlutterLocalNotificationsPlugin {
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.cancel(id: id, tag: tag);
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       await resolvePlatformSpecificImplementation<
             OhosFlutterLocalNotificationsPlugin
           >()
@@ -519,7 +520,7 @@ class FlutterLocalNotificationsPlugin {
             notificationDetails: notificationDetails.windows,
             payload: payload,
           );
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       await resolvePlatformSpecificImplementation<
             OhosFlutterLocalNotificationsPlugin
           >()
@@ -597,7 +598,7 @@ class FlutterLocalNotificationsPlugin {
           );
     } else if (defaultTargetPlatform == TargetPlatform.windows) {
       throw UnsupportedError('Notifications do not repeat on Windows');
-    } else if (defaultTargetPlatform == TargetPlatform.ohos) {
+    } else if (Platform.operatingSystem == 'ohos') {
       await resolvePlatformSpecificImplementation<
             OhosFlutterLocalNotificationsPlugin
           >()
