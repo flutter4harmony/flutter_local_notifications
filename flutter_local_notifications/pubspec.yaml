@@ -41,6 +41,9 @@ flutter:
         default_package: flutter_local_notifications_linux
       windows:
         default_package: flutter_local_notifications_windows
+      ohos:
+        pluginClass: FlutterLocalNotificationsPlugin
+        dartPluginClass: OhosFlutterLocalNotificationsPlugin
 
 environment:
   sdk: ^3.8.0

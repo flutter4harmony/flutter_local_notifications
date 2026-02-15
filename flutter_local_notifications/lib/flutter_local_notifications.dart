@@ -38,5 +38,18 @@ export 'src/platform_specifics/darwin/notification_category_option.dart';
 export 'src/platform_specifics/darwin/notification_details.dart';
 export 'src/platform_specifics/darwin/notification_enabled_options.dart';
 
+export 'src/platform_specifics/ohos/enums.dart';
+export 'src/platform_specifics/ohos/initialization_settings.dart';
+export 'src/platform_specifics/ohos/notification_details.dart';
+export 'src/platform_specifics/ohos/notification_sound.dart';
+export 'src/platform_specifics/ohos/notification_slot.dart';
+export 'src/platform_specifics/ohos/pixelmap.dart';
+export 'src/platform_specifics/ohos/method_channel_mappers.dart';
+export 'src/platform_specifics/ohos/styles/big_picture_style_information.dart';
+export 'src/platform_specifics/ohos/styles/big_text_style_information.dart';
+export 'src/platform_specifics/ohos/styles/default_style_information.dart';
+export 'src/platform_specifics/ohos/styles/inbox_style_information.dart';
+export 'src/platform_specifics/ohos/styles/style_information.dart';
+
 export 'src/typedefs.dart';
 export 'src/types.dart';

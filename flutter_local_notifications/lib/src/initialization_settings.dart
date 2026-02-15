@@ -9,6 +9,7 @@ class InitializationSettings {
     this.macOS,
     this.linux,
     this.windows,
+    this.ohos,
   });
 
   /// Settings for Android.
@@ -41,4 +42,7 @@ class InitializationSettings {
 
   /// Settings for Windows.
   final WindowsInitializationSettings? windows;
+
+  /// Settings for OpenHarmony (鸿蒙).
+  final OhosInitializationSettings? ohos;
 }

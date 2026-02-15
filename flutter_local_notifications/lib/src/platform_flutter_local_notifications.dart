@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:clock/clock.dart';
@@ -24,6 +25,12 @@ import 'platform_specifics/darwin/initialization_settings.dart';
 import 'platform_specifics/darwin/mappers.dart';
 import 'platform_specifics/darwin/notification_details.dart';
 import 'platform_specifics/darwin/notification_enabled_options.dart';
+import 'platform_specifics/ohos/enums.dart';
+import 'platform_specifics/ohos/initialization_settings.dart';
+import 'platform_specifics/ohos/method_channel_mappers.dart';
+import 'platform_specifics/ohos/notification_details.dart';
+import 'platform_specifics/ohos/notification_sound.dart';
+import 'platform_specifics/ohos/notification_slot.dart';
 import 'types.dart';
 import 'tz_datetime_mapper.dart';
 
@@ -1125,5 +1132,178 @@ void _evaluateBackgroundNotificationCallback(
 
     arguments['dispatcher_handle'] = dispatcher!.toRawHandle();
     arguments['callback_handle'] = callback!.toRawHandle();
+  }
+}
+
+class OhosFlutterLocalNotificationsPlugin
+    extends MethodChannelFlutterLocalNotificationsPlugin {
+  DidReceiveNotificationResponseCallback? _ondidReceiveNotificationResponse;
+
+  Future<bool> initialize(OhosInitializationSettings initializationSettings,
+      {DidReceiveNotificationResponseCallback?
+          onDidReceiveNotificationResponse}) async {
+    _ondidReceiveNotificationResponse = onDidReceiveNotificationResponse;
+    _channel.setMethodCallHandler(_handleMethod);
+
+    final Map<String, Object> arguments = initializationSettings.toMap();
+    return await _channel.invokeMethod('initialize', arguments);
+  }
+
+  Future<bool?> requestNotificationsPermission() async =>
+      _channel.invokeMethod<bool>('requestNotificationsPermission');
+
+  Future<void> zonedSchedule(
+    int id,
+    String? title,
+    String? body,
+    TZDateTime scheduledDate,
+    OhosNotificationDetails? notificationDetails, {
+    String? payload,
+    DateTimeComponents? matchDateTimeComponents,
+  }) async {
+    validateId(id);
+    validateDateIsInTheFuture(scheduledDate, matchDateTimeComponents);
+
+    await _channel.invokeMethod(
+      'zonedSchedule',
+      <String, Object?>{
+        'id': id,
+        'title': title,
+        'body': body,
+        'platformSpecifics': _buildPlatformSpecifics(notificationDetails),
+        'payload': payload ?? '',
+        ...scheduledDate.toMap(),
+        if (matchDateTimeComponents != null)
+          'matchDateTimeComponents': matchDateTimeComponents.index
+      },
+    );
+  }
+
+  Future<String> getLocalTimezone() async {
+    final String? localTimezone =
+        await _channel.invokeMethod("getLocalTimezone");
+    if (localTimezone == null) {
+      throw ArgumentError("Invalid return from platform getLocalTimezone()");
+    }
+    return localTimezone;
+  }
+
+  @override
+  Future<void> show(
+    int id,
+    String? title,
+    String? body, {
+    OhosNotificationDetails? notificationDetails,
+    String? payload,
+  }) {
+    validateId(id);
+    return _channel.invokeMethod(
+      'show',
+      <String, Object?>{
+        'id': id,
+        'title': title,
+        'body': body,
+        'payload': payload ?? '',
+        'platformSpecifics': notificationDetails?.toMap(),
+      },
+    );
+  }
+
+  @override
+  Future<void> periodicallyShow(
+      int id, String? title, String? body, RepeatInterval repeatInterval,
+      {OhosNotificationDetails? notificationDetails, String? payload}) async {
+    validateId(id);
+    await _channel.invokeMethod('periodicallyShow', <String, Object?>{
+      'id': id,
+      'title': title,
+      'body': body,
+      'calledAt': clock.now().millisecondsSinceEpoch,
+      'repeatInterval': repeatInterval.index,
+      'platformSpecifics': _buildPlatformSpecifics(notificationDetails),
+      'payload': payload ?? '',
+    });
+  }
+
+  Map<String, Object?> _buildPlatformSpecifics(
+          OhosNotificationDetails? notificationDetails) =>
+      <String, Object?>{
+        if (notificationDetails != null) ...notificationDetails.toMap()
+      };
+
+  @override
+  Future<void> cancel(int id, {String? tag}) async {
+    validateId(id);
+
+    return _channel.invokeMethod('cancel', <String, Object?>{
+      'id': id,
+      'tag': tag,
+    });
+  }
+
+  Future<bool?> areNotificationsEnabled() async =>
+      await _channel.invokeMethod<bool>('areNotificationsEnabled');
+
+  Future<void> addNotificationSlot(OhosNotificationSlot notificationSlot) =>
+      _channel.invokeMethod('addNotificationSlot', notificationSlot.toMap());
+
+  Future<void> deleteNotificationSlot(OhosNotificationSlotType slotType) =>
+      _channel.invokeMethod('deleteNotificationSlot', slotType.value);
+
+  Future<List<OhosNotificationSlot>?> getNotificationSlots() async {
+    final List<Map<dynamic, dynamic>>? notificationSlots =
+        await _channel.invokeListMethod('getNotificationSlots');
+
+    return notificationSlots?.map((a) {
+      List<dynamic> vibrationPattern = a['vibrationPattern'];
+      return OhosNotificationSlot(
+        OhosNotificationSlotType.values
+            .firstWhere((i) => i.value == a['slotType']),
+        description: a['description'],
+        showBadge: a['showBadge'],
+        importance:
+            OhosImportance.values.firstWhere((i) => i.value == a['importance']),
+        sound: _getNotificationSlotSound(a),
+        enableLights: a['enableLights'],
+        enableVibration: a['enableVibration'],
+        vibrationPattern:
+            Int64List.fromList(vibrationPattern.map((e) => e as int).toList()),
+        ledColor: Color(a['ledColor']),
+      );
+    }).toList();
+  }
+
+  OhosNotificationSound? _getNotificationSlotSound(
+      Map<dynamic, dynamic> channelMap) {
+    final int? soundSourceIndex = channelMap['soundSource'];
+    OhosNotificationSound? sound;
+    if (soundSourceIndex != null) {
+      if (soundSourceIndex ==
+          AndroidNotificationSoundSource.rawResource.index) {
+        sound = RawResourceOhosNotificationSound(channelMap['sound']);
+      } else if (soundSourceIndex == AndroidNotificationSoundSource.uri.index) {
+        sound = UriOhosNotificationSound(channelMap['sound']);
+      }
+    }
+    return sound;
+  }
+
+  Future<void> _handleMethod(MethodCall call) async {
+    switch (call.method) {
+      case 'didReceiveNotificationResponse':
+        _ondidReceiveNotificationResponse?.call(
+          NotificationResponse(
+            id: call.arguments['notificationId'],
+            actionId: call.arguments['actionId'],
+            input: call.arguments['input'],
+            payload: call.arguments['payload'],
+            notificationResponseType: NotificationResponseType
+                .values[call.arguments['notificationResponseType']],
+          ),
+        );
+        break;
+      default:
+        return await Future<void>.error('Method not defined');
+    }
   }
 }
