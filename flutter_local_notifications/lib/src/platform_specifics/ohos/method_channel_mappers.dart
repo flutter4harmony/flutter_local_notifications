@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'enums.dart';
+import 'initialization_settings.dart';
 import 'notification_details.dart';
 import 'notification_sound.dart';
 import 'notification_slot.dart';
