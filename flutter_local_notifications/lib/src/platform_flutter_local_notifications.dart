@@ -1137,6 +1137,12 @@ void _evaluateBackgroundNotificationCallback(
 
 class OhosFlutterLocalNotificationsPlugin
     extends MethodChannelFlutterLocalNotificationsPlugin {
+  /// Registers this implementation as the plugin instance.
+  static void registerWith() {
+    FlutterLocalNotificationsPlatform.instance =
+        OhosFlutterLocalNotificationsPlugin();
+  }
+
   DidReceiveNotificationResponseCallback? _ondidReceiveNotificationResponse;
 
   @override
