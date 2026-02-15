@@ -729,24 +729,12 @@ class FlutterLocalNotificationsPlugin {
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.areNotificationsEnabled();
-    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
-      return await resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin
-          >()
-          ?.areNotificationsEnabled();
-    } else if (defaultTargetPlatform == TargetPlatform.macOS) {
-      return await resolvePlatformSpecificImplementation<
-            MacOSFlutterLocalNotificationsPlugin
-          >()
-          ?.areNotificationsEnabled();
     } else if (Platform.operatingSystem == 'ohos') {
       return await resolvePlatformSpecificImplementation<
             OhosFlutterLocalNotificationsPlugin
           >()
           ?.areNotificationsEnabled();
-    } else {
-      return await FlutterLocalNotificationsPlatform.instance
-          .areNotificationsEnabled();
     }
+    return null;
   }
 }
