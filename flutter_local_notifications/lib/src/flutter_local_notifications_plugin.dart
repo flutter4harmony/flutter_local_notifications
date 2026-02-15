@@ -720,6 +720,33 @@ class FlutterLocalNotificationsPlugin {
   /// On macOS, this checks if the app has permission to show notifications.
   ///
   /// On Linux, this will throw an [UnimplementedError].
-  Future<bool?> areNotificationsEnabled() =>
-      FlutterLocalNotificationsPlatform.instance.areNotificationsEnabled();
+  Future<bool?> areNotificationsEnabled() async {
+    if (kIsWeb) {
+      return null;
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return await resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return await resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+    } else if (defaultTargetPlatform == TargetPlatform.macOS) {
+      return await resolvePlatformSpecificImplementation<
+            MacOSFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+    } else if (Platform.operatingSystem == 'ohos') {
+      return await resolvePlatformSpecificImplementation<
+            OhosFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+    } else {
+      return await FlutterLocalNotificationsPlatform.instance
+          .areNotificationsEnabled();
+    }
+  }
 }
