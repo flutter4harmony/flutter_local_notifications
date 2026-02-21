@@ -171,9 +171,12 @@ export default class MethodCallHandlerImpl implements MethodCallHandler {
       return;
     }
     Log.d(TAG, "zonedSchedule-->request: " + JSON.stringify(notificationDetails));
+    Log.d(TAG, "zonedSchedule-->scheduledDateTime: " + notificationDetails.scheduledDateTime + ", matchDateTimeComponents: " + notificationDetails.matchDateTimeComponents);
     if (notificationDetails.matchDateTimeComponents == undefined) {
+      Log.d(TAG, "zonedSchedule-->calling publishTimerReminder");
       notificationManagerApi.publishTimerReminder(notificationDetails)
     } else {
+      Log.d(TAG, "zonedSchedule-->calling publishCalendarReminder");
       notificationManagerApi.publishCalendarReminder(notificationDetails);
     }
     result.success(null);

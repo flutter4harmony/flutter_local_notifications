@@ -195,12 +195,14 @@ class NotificationManager {
     if (notificationDetails.repeatInterval != undefined) {
       let repeatInterval: number = this.calculateRepeatIntervalMilliseconds(notificationDetails);
       triggerTimeInSeconds = repeatInterval / 1000;
+      Log.d(TAG, "publishTimerReminder-->repeatInterval: " + repeatInterval + "ms, triggerTimeInSeconds: " + triggerTimeInSeconds);
     } else if (notificationDetails.scheduledDateTime) {
       let date: Date = new Date(notificationDetails.scheduledDateTime);
       let currentTime = await systemDateTime.getCurrentTime();
       triggerTimeInSeconds = (date.getTime() - currentTime) / 1000;
+      Log.d(TAG, "publishTimerReminder-->scheduledDateTime: " + notificationDetails.scheduledDateTime + ", date.getTime(): " + date.getTime() + ", currentTime: " + currentTime + ", triggerTimeInSeconds: " + triggerTimeInSeconds);
     } else {
-      Log.e(TAG, "publishTimerReminder-->check time failed");
+      Log.e(TAG, "publishTimerReminder-->check time failed, scheduledDateTime is undefined");
       return;
     }
     let parameters: Record<string, Object> = {}
