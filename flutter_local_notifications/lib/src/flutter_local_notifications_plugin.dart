@@ -412,22 +412,7 @@ class FlutterLocalNotificationsPlugin {
   /// This applies to notifications that have been scheduled and those that
   /// have already been presented.
   Future<void> cancelAll() async {
-    if (kIsWeb) {
-      return;
-    }
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      await resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.cancelAll();
-    } else if (Platform.operatingSystem == 'ohos') {
-      await resolvePlatformSpecificImplementation<
-            OhosFlutterLocalNotificationsPlugin
-          >()
-          ?.cancelAll();
-    } else {
-      await FlutterLocalNotificationsPlatform.instance.cancelAll();
-    }
+    await FlutterLocalNotificationsPlatform.instance.cancelAll();
   }
 
   /// Cancels/removes all pending notifications.
