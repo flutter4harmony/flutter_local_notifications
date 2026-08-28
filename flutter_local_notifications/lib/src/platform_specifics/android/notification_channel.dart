@@ -22,6 +22,7 @@ class AndroidNotificationChannel {
     this.enableLights = false,
     this.ledColor,
     this.audioAttributesUsage = AudioAttributesUsage.notification,
+    this.visibility,
   });
 
   /// The channel's id.
@@ -95,4 +96,9 @@ class AndroidNotificationChannel {
   /// such as alarm or ringtone set in [`AudioAttributes.Builder`](https://developer.android.com/reference/android/media/AudioAttributes.Builder#setUsage(int)).
   /// https://developer.android.com/reference/android/media/AudioAttributes
   final AudioAttributesUsage audioAttributesUsage;
+
+  /// The visibility of notifications on the lockscreen for this channel.
+  /// Applied via NotificationChannel.setLockscreenVisibility when the
+  /// channel is created; null leaves it unset (platform default).
+  final NotificationVisibility? visibility;
 }

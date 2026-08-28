@@ -56,6 +56,7 @@ extension AndroidNotificationChannelMapper on AndroidNotificationChannel {
     'ledColorGreen': ledColor?.intGreen,
     'ledColorBlue': ledColor?.intBlue,
     'audioAttributesUsage': audioAttributesUsage.value,
+    'visibility': visibility?.index,
     'channelAction': AndroidNotificationChannelAction.createIfNotExists.index,
   }..addAll(_convertNotificationSoundToMap(sound));
 }
