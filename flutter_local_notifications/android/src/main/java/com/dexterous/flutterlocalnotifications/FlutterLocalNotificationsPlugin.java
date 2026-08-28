@@ -1271,7 +1271,14 @@ public class FlutterLocalNotificationsPlugin
       Context context, String sound, SoundSource soundSource) {
     Uri uri = null;
     if (StringUtils.isNullOrEmpty(sound)) {
-      uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+      // Default to the system ALARM ringtone rather than the notification ping:
+      // medication reminders play through USAGE_ALARM and rely on
+      // FLAG_INSISTENT looping a long ringtone; a short notification sound
+      // looping is jarring and more likely to be throttled by OEMs
+      uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+      if (uri == null) {
+        uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+      }
     } else {
       // allow null as soundSource was added later and prior to that, it was assumed to be a raw
       // resource
