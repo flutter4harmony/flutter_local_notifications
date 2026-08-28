@@ -1452,11 +1452,13 @@ public class FlutterLocalNotificationsPlugin
     mainActivity = binding.getActivity();
     Intent mainActivityIntent = mainActivity.getIntent();
     if (!launchedActivityFromHistory(mainActivityIntent)) {
-      if (SELECT_FOREGROUND_NOTIFICATION_ACTION.equals(mainActivityIntent.getAction())) {
-        Map<String, Object> notificationResponse =
-            extractNotificationResponseMap(mainActivityIntent);
-        processForegroundNotificationAction(mainActivityIntent, notificationResponse);
-      }
+      // Also handle SELECT_NOTIFICATION here: with a prewarmed cached engine
+      // (alarm ringing page pattern), Dart runs before any activity exists, so
+      // its getNotificationAppLaunchDetails() check happens too early and
+      // nothing fires when MainActivity attaches with the tap intent.
+      // Duplicate delivery on the self-created-engine path is deduped on the
+      // Dart side (recently-handled payload window).
+      sendNotificationPayloadMessage(mainActivityIntent);
     }
   }
 
