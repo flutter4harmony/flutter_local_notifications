@@ -1258,6 +1258,11 @@ public class FlutterLocalNotificationsPlugin
         notificationChannel.setLightColor(notificationChannelDetails.ledColor);
       }
       notificationChannel.setShowBadge(BooleanUtils.getValue(notificationChannelDetails.showBadge));
+      // Lockscreen visibility must be set on the channel (Android O+); the
+      // notification-level visibility alone doesn't control lockscreen display
+      if (notificationChannelDetails.visibility != null) {
+        notificationChannel.setLockscreenVisibility(notificationChannelDetails.visibility);
+      }
       notificationManager.createNotificationChannel(notificationChannel);
     }
   }

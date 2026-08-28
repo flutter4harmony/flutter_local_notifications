@@ -26,6 +26,7 @@ public class NotificationChannelDetails implements Serializable {
   private static final String LED_COLOR_GREEN = "ledColorGreen";
   private static final String LED_COLOR_BLUE = "ledColorBlue";
   private static final String AUDIO_ATTRIBUTES_USAGE = "audioAttributesUsage";
+  private static final String VISIBILITY = "visibility";
 
   public String id;
   public String name;
@@ -43,6 +44,7 @@ public class NotificationChannelDetails implements Serializable {
   public Boolean enableLights;
   public Integer ledColor;
   public Integer audioAttributesUsage;
+  public Integer visibility;
 
   public static NotificationChannelDetails from(Map<String, Object> arguments) {
     NotificationChannelDetails notificationChannel = new NotificationChannelDetails();
@@ -75,6 +77,7 @@ public class NotificationChannelDetails implements Serializable {
     }
 
     notificationChannel.enableLights = (Boolean) arguments.get(ENABLE_LIGHTS);
+    notificationChannel.visibility = (Integer) arguments.get(VISIBILITY);
     return notificationChannel;
   }
 
@@ -100,6 +103,7 @@ public class NotificationChannelDetails implements Serializable {
     notificationChannel.audioAttributesUsage = notificationDetails.audioAttributesUsage;
     notificationChannel.ledColor = notificationDetails.ledColor;
     notificationChannel.enableLights = notificationDetails.enableLights;
+    notificationChannel.visibility = notificationDetails.visibility;
     return notificationChannel;
   }
 }
