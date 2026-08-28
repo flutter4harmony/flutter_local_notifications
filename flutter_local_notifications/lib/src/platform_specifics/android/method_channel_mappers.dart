@@ -226,6 +226,7 @@ extension AndroidNotificationDetailsMapper on AndroidNotificationDetails {
           'timeoutAfter': timeoutAfter,
           'category': category?.name,
           'fullScreenIntent': fullScreenIntent,
+          'fullScreenActivity': fullScreenActivity,
           'shortcutId': shortcutId,
           'additionalFlags': additionalFlags,
           'subText': subText,

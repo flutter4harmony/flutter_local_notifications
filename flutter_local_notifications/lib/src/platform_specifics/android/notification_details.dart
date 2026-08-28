@@ -148,6 +148,7 @@ class AndroidNotificationDetails {
     this.timeoutAfter,
     this.category,
     this.fullScreenIntent = false,
+    this.fullScreenActivity,
     this.shortcutId,
     this.additionalFlags,
     this.subText,
@@ -359,6 +360,11 @@ class AndroidNotificationDetails {
   /// (e.g. via `onSelectNotification` callback) to display the appropriate
   /// page for your application.
   final bool fullScreenIntent;
+
+  /// Fully-qualified class name of a dedicated activity to launch via the
+  /// full-screen intent (alarm-style ringing page). When null, the full-screen
+  /// intent launches the app's launcher activity as before.
+  final String? fullScreenActivity;
 
   /// Specifies the id of a published, long-lived sharing that the notification
   /// will be linked to.

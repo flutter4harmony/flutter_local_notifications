@@ -12,6 +12,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationChannelGroup;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -419,7 +420,26 @@ public class FlutterLocalNotificationsPlugin
     }
 
     if (BooleanUtils.getValue(notificationDetails.fullScreenIntent)) {
-      builder.setFullScreenIntent(pendingIntent, true);
+      if (!StringUtils.isNullOrEmpty(notificationDetails.fullScreenActivity)) {
+        // Fire the full-screen intent at a dedicated ringing activity (alarm-style
+        // UI with its own looping playback) instead of the launcher; tapping the
+        // notification still goes through the launcher pendingIntent above.
+        Intent fullScreenIntent = new Intent();
+        fullScreenIntent.setComponent(
+            new ComponentName(context.getPackageName(), notificationDetails.fullScreenActivity));
+        fullScreenIntent.setAction(SELECT_NOTIFICATION);
+        fullScreenIntent.putExtra(NOTIFICATION_ID, notificationDetails.id);
+        fullScreenIntent.putExtra(PAYLOAD, notificationDetails.payload);
+        fullScreenIntent.putExtra("alarmTitle", notificationDetails.title);
+        fullScreenIntent.putExtra("alarmBody", notificationDetails.body);
+        fullScreenIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        builder.setFullScreenIntent(
+            PendingIntent.getActivity(
+                context, notificationDetails.id, fullScreenIntent, flags),
+            true);
+      } else {
+        builder.setFullScreenIntent(pendingIntent, true);
+      }
     }
 
     if (!StringUtils.isNullOrEmpty(notificationDetails.shortcutId)) {

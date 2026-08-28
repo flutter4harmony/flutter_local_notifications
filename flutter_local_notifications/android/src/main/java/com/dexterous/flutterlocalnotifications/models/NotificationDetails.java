@@ -122,6 +122,7 @@ public class NotificationDetails implements Serializable {
   private static final String MATCH_DATE_TIME_COMPONENTS = "matchDateTimeComponents";
 
   private static final String FULL_SCREEN_INTENT = "fullScreenIntent";
+  private static final String FULL_SCREEN_ACTIVITY = "fullScreenActivity";
   private static final String SHORTCUT_ID = "shortcutId";
   private static final String SUB_TEXT = "subText";
   private static final String ACTIONS = "actions";
@@ -191,6 +192,7 @@ public class NotificationDetails implements Serializable {
   public DateTimeComponents matchDateTimeComponents;
   public Long when;
   public Boolean fullScreenIntent;
+  public String fullScreenActivity;
   public String shortcutId;
   public String subText;
   public @Nullable List<NotificationAction> actions;
@@ -290,6 +292,8 @@ public class NotificationDetails implements Serializable {
       notificationDetails.category = (String) platformChannelSpecifics.get(CATEGORY);
       notificationDetails.fullScreenIntent =
           (Boolean) platformChannelSpecifics.get((FULL_SCREEN_INTENT));
+      notificationDetails.fullScreenActivity =
+          (String) platformChannelSpecifics.get(FULL_SCREEN_ACTIVITY);
       notificationDetails.shortcutId = (String) platformChannelSpecifics.get(SHORTCUT_ID);
       notificationDetails.additionalFlags = (int[]) platformChannelSpecifics.get(ADDITIONAL_FLAGS);
       notificationDetails.subText = (String) platformChannelSpecifics.get(SUB_TEXT);
